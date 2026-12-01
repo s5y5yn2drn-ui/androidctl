@@ -138,14 +138,16 @@ README 是给人看的，现在读起来像功能更新记录。21 个提交里�
 | 第 154–170 行 | 两大段使用细则（`find`、等待标记、`--out`、`--raw`、区域截图） | 删。换成一句话加一张 8 行的能力表 |
 | 第 172–175 行 | 指向 reference 和 SKILL 的一段 | 并进能力表前面那句话 |
 
-"升级"和"开发"两节一个字没动。命令示例那个代码块没动。
+"升级"和"开发"两节一个字没动。
+
+命令示例改回了短写法（`androidctl snapshot`，不带 `--device DEVICE -s task`）。这是你看过第二稿之后提的。只配对了一台手机时短写法可以原样运行：设备会落到唯一配对的那台，会话名落到 `default`（`connection.md:5-7`）；旧主分支的 README 用的也是短写法。示例下面加了一句，说明 skill 会让 agent 带上 `--device` 和 `-s`，免得读者看到 agent 实际跑的命令更长时觉得对不上。skill 里的示例不动。
 
 ### 4.2 写这份稿子时守的规矩
 
-- 只删、只挪，不加新的说法。稿子里每一句要么是原文，要么是原文的缩写。
+- 只删、只挪，不加新的说法。稿子里每一句要么是原文，要么是原文的缩写。唯一的例外是命令示例改成短写法和它下面那一句说明（见 4.1 末尾）。
 - 能力表里的命令名是从 `reference.md:9-20` 的表里抄的。
 - 删掉的每一段，我都确认过 skill 里有对应的内容。唯一只在 README 里有的是 Gateway 通知，所以它留了下来。
-- 结果：190 行、9.0 KB 变成 149 行、6.5 KB。把稿子放到仓库根目录后，全仓库 62 个内部链接我用脚本核过，都有效。没有测试断言 README 的内容。
+- 结果：190 行、9.0 KB 变成 151 行、6.5 KB。把稿子放到仓库根目录后，全仓库 62 个内部链接我用脚本核过，都有效。没有测试断言 README 的内容。
 
 一个原来就有、这次没有处理的情况：`pyproject.toml` 把 README 用作 PyPI 页面的说明，而 README 里指向 `skills/…` 的相对链接在 PyPI 页面上点不开。现在的 README 就是这样，精简稿没有让它变好或变坏。要不要改成完整网址由你定，稿子里没有改。
 
@@ -265,17 +267,19 @@ parallel and agents sharing a phone take turns.
 ## What Your Agent Runs
 
 ```sh
-androidctl --device DEVICE -s task session open --display main
-androidctl --device DEVICE -s task snapshot
-androidctl --device DEVICE -s task find "Destination"
-androidctl --device DEVICE -s task click REF
-androidctl --device DEVICE -s task wait --role text --name "Expected page heading"
-androidctl --device DEVICE -s task session close
+androidctl session open
+androidctl snapshot
+androidctl find "Destination"
+androidctl click REF
+androidctl wait --role text --name "Expected page heading"
+androidctl session close
 ```
 
-The agent chooses each command after reading the previous result. The
-[SKILL](skills/androidctl/SKILL.md) gives it the task loop; each topic below is a
-file in the exported skill and an `androidctl help TOPIC` page.
+The agent chooses each command after reading the previous result. With one paired
+phone these commands work as written; the skill has the agent add `--device` and
+`-s` so that separate tasks stay apart. The [SKILL](skills/androidctl/SKILL.md)
+gives it the task loop; each topic below is a file in the exported skill and an
+`androidctl help TOPIC` page.
 
 | The agent can | Commands | Topic |
 | --- | --- | --- |

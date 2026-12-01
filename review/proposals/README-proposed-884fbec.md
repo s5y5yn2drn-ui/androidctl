@@ -107,17 +107,19 @@ parallel and agents sharing a phone take turns.
 ## What Your Agent Runs
 
 ```sh
-androidctl --device DEVICE -s task session open --display main
-androidctl --device DEVICE -s task snapshot
-androidctl --device DEVICE -s task find "Destination"
-androidctl --device DEVICE -s task click REF
-androidctl --device DEVICE -s task wait --role text --name "Expected page heading"
-androidctl --device DEVICE -s task session close
+androidctl session open
+androidctl snapshot
+androidctl find "Destination"
+androidctl click REF
+androidctl wait --role text --name "Expected page heading"
+androidctl session close
 ```
 
-The agent chooses each command after reading the previous result. The
-[SKILL](skills/androidctl/SKILL.md) gives it the task loop; each topic below is a
-file in the exported skill and an `androidctl help TOPIC` page.
+The agent chooses each command after reading the previous result. With one paired
+phone these commands work as written; the skill has the agent add `--device` and
+`-s` so that separate tasks stay apart. The [SKILL](skills/androidctl/SKILL.md)
+gives it the task loop; each topic below is a file in the exported skill and an
+`androidctl help TOPIC` page.
 
 | The agent can | Commands | Topic |
 | --- | --- | --- |
